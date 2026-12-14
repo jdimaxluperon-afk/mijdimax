@@ -1,0 +1,16 @@
+# Node
+node_modules/
+.env
+npm-debug.log*
+dist/
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins*
+*.iml
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/
+# Archivos subidos (comprobantes)
+uploads/
