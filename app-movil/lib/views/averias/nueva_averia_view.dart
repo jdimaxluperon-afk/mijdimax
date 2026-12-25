@@ -67,6 +67,7 @@ class _NuevaAveriaViewState extends State<NuevaAveriaView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: DropdownButtonFormField<int>(
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               initialValue: _idTipo,
               decoration: const InputDecoration(labelText: 'Tipo de problema',
                   prefixIcon: Icon(Icons.wifi_off)),

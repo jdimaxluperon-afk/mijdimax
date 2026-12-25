@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/rutas.dart';
+import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/averias_viewmodel.dart';
 import '../../viewmodels/cuenta_viewmodel.dart';
 import '../averias/averias_view.dart';
@@ -22,6 +24,10 @@ class _HomeShellState extends State<HomeShell> {
     super.initState();
     // READ inicial: al entrar se cargan los datos del cliente desde la BD.
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.read<AuthViewModel>().autenticado) {
+        Navigator.pushReplacementNamed(context, Rutas.login);
+        return;
+      }
       context.read<CuentaViewModel>().cargar();
       context.read<AveriasViewModel>().cargar();
     });

@@ -34,6 +34,12 @@ class MiJdimaxApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.claro,
       initialRoute: Rutas.login,
+      // Al abrir (o recargar en web) siempre se empieza por el inicio de sesión,
+      // aunque la URL apunte a otra ruta: sin sesión no hay contrato que consultar.
+      onGenerateInitialRoutes: (_) => [
+        MaterialPageRoute(builder: (_) => const LoginView(),
+            settings: const RouteSettings(name: Rutas.login)),
+      ],
       routes: {
         Rutas.login: (_) => const LoginView(),
         Rutas.inicio: (_) => const HomeShell(),

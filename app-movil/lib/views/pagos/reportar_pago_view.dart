@@ -76,6 +76,7 @@ class _ReportarPagoViewState extends State<ReportarPagoView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: DropdownButtonFormField<String>(
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               initialValue: _banco,
               decoration: const InputDecoration(labelText: 'Banco',
                   prefixIcon: Icon(Icons.account_balance)),
