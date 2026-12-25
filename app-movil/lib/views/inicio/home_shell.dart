@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../viewmodels/averias_viewmodel.dart';
+import '../../viewmodels/cuenta_viewmodel.dart';
 import '../averias/averias_view.dart';
 import '../facturas/facturas_view.dart';
 import '../perfil/perfil_view.dart';
@@ -13,6 +16,16 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _indice = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // READ inicial: al entrar se cargan los datos del cliente desde la BD.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<CuentaViewModel>().cargar();
+      context.read<AveriasViewModel>().cargar();
+    });
+  }
 
   void irA(int i) => setState(() => _indice = i);
 

@@ -35,9 +35,20 @@ class _ReportarPagoViewState extends State<ReportarPagoView> {
     setState(() => _faltaFoto = !_comprobante);
     if (!ok || !_comprobante) return;
     setState(() => _enviando = true);
-    final pago = await context.read<CuentaViewModel>().reportarPago(
-        factura: widget.factura, banco: _banco!, referencia: _referencia.text,
-        monto: double.parse(_monto.text));
+    final Pago pago;
+    try {
+      // CREATE: inserta el pago en la tabla pagos de la BD.
+      pago = await context.read<CuentaViewModel>().reportarPago(
+          factura: widget.factura, banco: _banco!, referencia: _referencia.text,
+          monto: double.parse(_monto.text));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _enviando = false);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          backgroundColor: Colors.red.shade700,
+          content: Text(e is RepoException ? e.mensaje : 'No se pudo guardar el pago')));
+      return;
+    }
     if (!mounted) return;
     setState(() => _enviando = false);
     await showDialog(context: context, builder: (_) => AlertDialog(
@@ -76,14 +87,21 @@ class _ReportarPagoViewState extends State<ReportarPagoView> {
           ),
           CampoTexto(controller: _referencia, etiqueta: 'Número de referencia',
               icono: Icons.tag, maxLength: 40,
-              validator: (v) => (v == null || v.trim().length < 4)
-                  ? 'Mínimo 4 caracteres' : null),
+              validator: (v) {
+                final t = v?.trim() ?? '';
+                if (t.length < 4) return 'Mínimo 4 caracteres';
+                if (!RegExp(r'^[A-Za-z0-9-]+$').hasMatch(t)) {
+                  return 'Solo letras, números y guiones';
+                }
+                return null;
+              }),
           CampoTexto(controller: _monto, etiqueta: 'Monto pagado (RD\$)',
               icono: Icons.attach_money,
               teclado: const TextInputType.numberWithOptions(decimal: true),
               validator: (v) {
                 final m = double.tryParse(v ?? '');
                 if (m == null || m <= 0) return 'Ingrese un monto válido';
+                if (m > widget.factura.monto) return 'No puede ser mayor que la factura';
                 return null;
               }),
           OutlinedButton.icon(

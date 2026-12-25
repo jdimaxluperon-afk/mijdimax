@@ -30,13 +30,16 @@ class AuthViewModel extends ChangeNotifier {
     error = null;
     cargando = true;
     notifyListeners();
-    await Future.delayed(const Duration(milliseconds: 600));
-    cargando = false;
-    if (repo.contratoExiste(contrato.trim())) {
-      codigoEnviado = true;
-    } else {
-      error = 'No encontramos ese contrato';
+    try {
+      if (await repo.buscarContrato(contrato)) {
+        codigoEnviado = true;
+      } else {
+        error = 'No encontramos ese contrato';
+      }
+    } catch (e) {
+      error = 'No se pudo consultar la base de datos. Intente de nuevo.';
     }
+    cargando = false;
     notifyListeners();
   }
 
@@ -59,6 +62,7 @@ class AuthViewModel extends ChangeNotifier {
   }
 
   void cerrarSesion() {
+    repo.cerrarSesion();
     codigoEnviado = false;
     autenticado = false;
     intentos = 0;

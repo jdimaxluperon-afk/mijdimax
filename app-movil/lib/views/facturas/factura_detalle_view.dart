@@ -26,8 +26,8 @@ class FacturaDetalleView extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(children: [
-              _fila('Contrato', vm.contrato.numero),
-              _fila('Plan', vm.contrato.plan),
+              _fila('Contrato', vm.contrato?.numero ?? '—'),
+              _fila('Plan', vm.contrato?.plan ?? '—'),
               _fila('Emitida', fecha(factura.emision)),
               _fila('Vence', fecha(factura.vencimiento)),
               const Divider(),
@@ -51,6 +51,13 @@ class FacturaDetalleView extends StatelessWidget {
               trailing: EstadoChip.pago(pago.estado),
             ),
           ),
+          if (pago.estado == EstadoPago.pendiente)
+            TextButton.icon(
+              onPressed: () => _cancelar(context, vm, pago),
+              icon: const Icon(Icons.delete_outline, color: Colors.red),
+              label: const Text('Cancelar este pago',
+                  style: TextStyle(color: Colors.red)),
+            ),
         ],
         const SizedBox(height: 20),
         if (puedePagar)
@@ -59,6 +66,26 @@ class FacturaDetalleView extends StatelessWidget {
                   builder: (_) => ReportarPagoView(factura: factura)))),
       ]),
     );
+  }
+
+  /// DELETE con confirmación; si falla, muestra el mensaje sin cerrar la app.
+  Future<void> _cancelar(BuildContext context, CuentaViewModel vm, Pago pago) async {
+    final ok = await showDialog<bool>(context: context, builder: (c) => AlertDialog(
+      title: const Text('¿Cancelar el pago?'),
+      content: Text('Se eliminará el reporte ${pago.referencia}.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('No')),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sí, cancelar')),
+      ],
+    ));
+    if (ok != true || !context.mounted) return;
+    final msg = ScaffoldMessenger.of(context);
+    try {
+      await vm.cancelarPago(pago);
+      msg.showSnackBar(const SnackBar(content: Text('Pago cancelado')));
+    } catch (e) {
+      msg.showSnackBar(SnackBar(content: Text('$e')));
+    }
   }
 
   Widget _fila(String a, String b, {bool negrita = false}) => Padding(

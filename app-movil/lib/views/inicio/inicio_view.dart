@@ -4,6 +4,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/formato.dart';
 import '../../data/models/modelos.dart';
 import '../../viewmodels/cuenta_viewmodel.dart';
+import '../../widgets/estado_carga.dart';
 import '../../widgets/estado_chip.dart';
 import '../facturas/factura_detalle_view.dart';
 
@@ -15,15 +16,25 @@ class InicioView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<CuentaViewModel>();
-    final activo = vm.contrato.estado == EstadoContrato.activo;
-    final prox = vm.proximaFactura;
     return Scaffold(
       appBar: AppBar(title: const Text('MiJDIMAX')),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Text('Hola, ${vm.cliente.nombre.split(' ').first}',
+      body: EstadoCarga(
+        cargando: vm.cargando, error: vm.error, vacio: vm.cliente == null,
+        mensajeVacio: 'Cargando tu cuenta…', onReintentar: vm.cargar,
+        child: vm.cliente == null ? const SizedBox() : RefreshIndicator(
+          onRefresh: vm.cargar, child: _contenido(context, vm)),
+      ),
+    );
+  }
+
+  Widget _contenido(BuildContext context, CuentaViewModel vm) {
+    final c = vm.contrato!;
+    final activo = c.estado == EstadoContrato.activo;
+    final prox = vm.proximaFactura;
+    return ListView(padding: const EdgeInsets.all(16), children: [
+        Text('Hola, ${vm.cliente!.nombre.split(' ').first}',
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-        Text('Contrato ${vm.contrato.numero} · ${vm.contrato.plan} '
-            '(${vm.contrato.velocidadMbps} Mbps)'),
+        Text('Contrato ${c.numero} · ${c.plan} (${c.velocidadMbps} Mbps)'),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(20),
@@ -65,8 +76,7 @@ class InicioView extends StatelessWidget {
             _Acceso(Icons.person_outline, 'Mi perfil', () => onIrA(3)),
           ],
         ),
-      ]),
-    );
+      ]);
   }
 }
 

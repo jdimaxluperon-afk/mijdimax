@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/rutas.dart';
 import 'core/theme/app_theme.dart';
+import 'data/db/app_database.dart';
 import 'data/repositories/cuenta_repository.dart';
 import 'viewmodels/auth_viewmodel.dart';
 import 'viewmodels/averias_viewmodel.dart';
@@ -11,7 +12,8 @@ import 'views/inicio/home_shell.dart';
 import 'views/averias/nueva_averia_view.dart';
 
 void main() {
-  final repo = CuentaRepository();
+  WidgetsFlutterBinding.ensureInitialized();
+  final repo = CuentaRepository(AppDatabase());
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (_) => AuthViewModel(repo)),

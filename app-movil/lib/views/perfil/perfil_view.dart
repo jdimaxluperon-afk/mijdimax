@@ -12,6 +12,11 @@ class PerfilView extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<CuentaViewModel>();
     final c = vm.cliente;
+    if (c == null) {
+      return Scaffold(appBar: AppBar(title: const Text('Mi perfil')),
+          body: const Center(child: CircularProgressIndicator()));
+    }
+    final contrato = vm.contrato!;
     return Scaffold(
       appBar: AppBar(title: const Text('Mi perfil')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
@@ -27,7 +32,7 @@ class PerfilView extends StatelessWidget {
           _dato(Icons.email_outlined, 'Correo', c.correo ?? '—'),
           _dato(Icons.home_outlined, 'Dirección', c.direccion),
           _dato(Icons.description_outlined, 'Contrato',
-              '${vm.contrato.numero} · ${vm.contrato.plan}'),
+              '${contrato.numero} · ${contrato.plan}'),
         ])),
         const SizedBox(height: 8),
         const Text('Para cambiar tus datos llama al 809-571-8368.',
