@@ -57,6 +57,9 @@ class CuentaRepository {
   /// READ: facturas del contrato, la más reciente primero (HU-03).
   Future<List<Factura>> facturas() async {
     final db = await base.db;
+    // UPDATE automático: una factura pendiente cuya fecha límite ya pasó queda VENCIDA.
+    await db.rawUpdate('''UPDATE facturas SET estado = 'VENCIDA'
+        WHERE estado = 'PENDIENTE' AND fecha_vencimiento < date('now','localtime')''');
     final r = await db.query('facturas', where: 'id_contrato = ?',
         whereArgs: [idContrato], orderBy: 'periodo DESC');
     return r.map(Factura.fromMap).toList();

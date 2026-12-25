@@ -31,6 +31,13 @@ void main() {
     expect(f.first.periodo, '2026-12');
   });
 
+  test('Una factura pendiente con fecha vencida pasa a VENCIDA', () async {
+    final f = await repo.facturas();
+    final dic = f.firstWhere((x) => x.periodo == '2026-12');
+    final vencio = dic.vencimiento.isBefore(DateTime.now());
+    expect(dic.estado, vencio ? EstadoFactura.vencida : EstadoFactura.pendiente);
+  });
+
   test('Contrato inexistente no inicia sesión', () async {
     expect(await repo.buscarContrato('C-99999'), isFalse);
   });
@@ -59,7 +66,7 @@ void main() {
 
   test('CREATE y DELETE de pagos con validación de referencia duplicada', () async {
     final pendiente = (await repo.facturas())
-        .firstWhere((f) => f.estado == EstadoFactura.pendiente);
+        .firstWhere((f) => f.estado != EstadoFactura.pagada);
     final foto = Uint8List.fromList(List.filled(2048, 7));
     final p = await repo.crearPago(idFactura: pendiente.id, banco: 'BHD',
         referencia: 'trx-123456', monto: 1650, comprobante: foto);
