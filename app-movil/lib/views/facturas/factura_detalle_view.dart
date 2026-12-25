@@ -51,6 +51,19 @@ class FacturaDetalleView extends StatelessWidget {
               trailing: EstadoChip.pago(pago.estado),
             ),
           ),
+          if (pago.comprobante != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: InkWell(
+                onTap: () => showDialog(context: context, builder: (_) => Dialog(
+                    child: InteractiveViewer(child: Image.memory(pago.comprobante!)))),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.memory(pago.comprobante!, height: 140,
+                      width: double.infinity, fit: BoxFit.cover),
+                ),
+              ),
+            ),
           if (pago.estado == EstadoPago.pendiente)
             TextButton.icon(
               onPressed: () => _cancelar(context, vm, pago),

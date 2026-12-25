@@ -66,9 +66,9 @@ jobs:
       - name: Publicar APK en Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: incremento-semana5
-          name: Primer incremento funcional – Semana 5
-          body: APK de MiJDIMAX con base de datos SQLite (CRUD de averías y pagos). Usuario demo — contrato C-10001, código 123456.
+          tag_name: beta-semana6
+          name: Versión beta 1.0.0 – Semana 6
+          body: Versión beta de MiJDIMAX (Android). Incluye todas las historias Must have de la app del cliente. Usuario demo — contrato C-10001, código 123456.
           files: MiJDIMAX.apk
           make_latest: true
 

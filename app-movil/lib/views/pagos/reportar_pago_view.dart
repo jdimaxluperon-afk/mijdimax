@@ -1,4 +1,6 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../core/utils/formato.dart';
 import '../../data/models/modelos.dart';
@@ -21,13 +23,30 @@ class _ReportarPagoViewState extends State<ReportarPagoView> {
   late final _monto =
       TextEditingController(text: widget.factura.monto.toStringAsFixed(2));
   String? _banco;
-  bool _comprobante = false, _enviando = false, _faltaFoto = false;
+  Uint8List? _foto;
+  bool _enviando = false, _faltaFoto = false;
+  bool get _comprobante => _foto != null;
 
   @override
   void dispose() {
     _referencia.dispose();
     _monto.dispose();
     super.dispose();
+  }
+
+  /// Abre la cámara o la galería y guarda la foto reducida (máx. 1280 px).
+  Future<void> _elegirFoto(ImageSource origen) async {
+    try {
+      final x = await ImagePicker().pickImage(source: origen, maxWidth: 1280,
+          maxHeight: 1280, imageQuality: 70);
+      if (x == null) return; // el usuario canceló
+      final bytes = await x.readAsBytes();
+      setState(() { _foto = bytes; _faltaFoto = false; });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('No se pudo abrir la cámara o la galería')));
+    }
   }
 
   Future<void> _enviar() async {
@@ -40,7 +59,7 @@ class _ReportarPagoViewState extends State<ReportarPagoView> {
       // CREATE: inserta el pago en la tabla pagos de la BD.
       pago = await context.read<CuentaViewModel>().reportarPago(
           factura: widget.factura, banco: _banco!, referencia: _referencia.text,
-          monto: double.parse(_monto.text));
+          monto: double.parse(_monto.text), comprobante: _foto!);
     } catch (e) {
       if (!mounted) return;
       setState(() => _enviando = false);
@@ -105,14 +124,29 @@ class _ReportarPagoViewState extends State<ReportarPagoView> {
                 if (m > widget.factura.monto) return 'No puede ser mayor que la factura';
                 return null;
               }),
-          OutlinedButton.icon(
-            onPressed: () => setState(() { _comprobante = true; _faltaFoto = false; }),
-            icon: Icon(_comprobante ? Icons.check_circle : Icons.photo_camera_outlined,
-                color: _comprobante ? Colors.green : null),
-            label: Text(_comprobante ? 'comprobante.jpg adjuntado'
-                : 'Tomar foto del comprobante'),
-            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-          ),
+          if (_foto != null) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.memory(_foto!, height: 180, width: double.infinity,
+                  fit: BoxFit.cover),
+            ),
+            const SizedBox(height: 8),
+          ],
+          Row(children: [
+            Expanded(child: OutlinedButton.icon(
+              onPressed: () => _elegirFoto(ImageSource.camera),
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(_foto == null ? 'Tomar foto' : 'Repetir foto'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+            )),
+            const SizedBox(width: 10),
+            Expanded(child: OutlinedButton.icon(
+              onPressed: () => _elegirFoto(ImageSource.gallery),
+              icon: const Icon(Icons.photo_library_outlined),
+              label: const Text('Galería'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+            )),
+          ]),
           if (_faltaFoto)
             const Padding(padding: EdgeInsets.only(top: 6),
                 child: Text('Adjunte la foto del comprobante',

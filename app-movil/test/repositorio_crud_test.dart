@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:mijdimax/data/db/app_database.dart';
@@ -59,12 +60,18 @@ void main() {
   test('CREATE y DELETE de pagos con validación de referencia duplicada', () async {
     final pendiente = (await repo.facturas())
         .firstWhere((f) => f.estado == EstadoFactura.pendiente);
+    final foto = Uint8List.fromList(List.filled(2048, 7));
     final p = await repo.crearPago(idFactura: pendiente.id, banco: 'BHD',
-        referencia: 'trx-123456', monto: 1650);
+        referencia: 'trx-123456', monto: 1650, comprobante: foto);
+    expect(p.comprobante?.length, 2048); // la foto quedó guardada en la BD
     expect(p.estado, EstadoPago.pendiente);
     expect(p.referencia, 'TRX-123456');
     expect(() => repo.crearPago(idFactura: pendiente.id, banco: 'BHD',
-        referencia: 'TRX-123456', monto: 1650), throwsA(isA<RepoException>()));
+        referencia: 'TRX-123456', monto: 1650, comprobante: foto),
+        throwsA(isA<RepoException>()));
+    expect(() => repo.crearPago(idFactura: pendiente.id, banco: 'BHD',
+        referencia: 'TRX-999999', monto: 1650, comprobante: Uint8List(0)),
+        throwsA(isA<RepoException>()));
     await repo.cancelarPago(p.id);
     expect((await repo.pagos()).any((x) => x.id == p.id), isFalse);
   });

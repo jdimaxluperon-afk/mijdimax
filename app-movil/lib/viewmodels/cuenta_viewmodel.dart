@@ -47,9 +47,10 @@ class CuentaViewModel extends ChangeNotifier {
 
   /// CREATE: guarda el pago en la BD y recarga la información.
   Future<Pago> reportarPago({required Factura factura, required String banco,
-      required String referencia, required double monto}) async {
+      required String referencia, required double monto,
+      required Uint8List comprobante}) async {
     final pago = await repo.crearPago(idFactura: factura.id, banco: banco,
-        referencia: referencia, monto: monto);
+        referencia: referencia, monto: monto, comprobante: comprobante);
     await cargar();
     return pago;
   }
