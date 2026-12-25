@@ -27,7 +27,7 @@ jobs:
         run: |
           set -o pipefail
           flutter --version 2>&1 | tee -a ../ci-log.txt
-          flutter create --platforms=android,web --org do.jdimax --project-name mijdimax . 2>&1 | tail -3 | tee -a ../ci-log.txt
+          flutter create --platforms=android,web --org com.jdimax --project-name mijdimax . 2>&1 | tail -3 | tee -a ../ci-log.txt
           rm -f test/widget_test.dart
           sed -i 's/android:label="[^"]*"/android:label="MiJDIMAX"/' android/app/src/main/AndroidManifest.xml
 
@@ -48,7 +48,7 @@ jobs:
         run: |
           set -o pipefail
           echo "=== build apk ===" >> ../ci-log.txt
-          flutter build apk --release 2>&1 | grep -v "^\s*at " | tail -80 | tee -a ../ci-log.txt
+          flutter build apk --release 2>&1 | grep -v -e "^\s*at " -e "Unzipping" | tail -40 | tee -a ../ci-log.txt
           echo "=== build web ===" >> ../ci-log.txt
           flutter build web --release --base-href /mijdimax/ 2>&1 | tail -3 | tee -a ../ci-log.txt
           cp build/app/outputs/flutter-apk/app-release.apk build/web/MiJDIMAX.apk
