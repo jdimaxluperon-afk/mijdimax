@@ -40,9 +40,10 @@ jobs:
 
       - name: Pruebas
         run: |
+          sudo apt-get install -y -qq libsqlite3-dev >/dev/null
           set -o pipefail
           echo "=== flutter test ===" >> ../ci-log.txt
-          flutter test 2>&1 | tail -15 | tee -a ../ci-log.txt
+          flutter test 2>&1 | tail -25 | tee -a ../ci-log.txt
 
       - name: Compilar APK y web
         run: |
@@ -50,6 +51,7 @@ jobs:
           echo "=== build apk ===" >> ../ci-log.txt
           flutter build apk --release 2>&1 | grep -v -e "^\s*at " -e "Unzipping" | tail -40 | tee -a ../ci-log.txt
           echo "=== build web ===" >> ../ci-log.txt
+          dart run sqflite_common_ffi_web:setup 2>&1 | tail -3 | tee -a ../ci-log.txt
           flutter build web --release --base-href /mijdimax/ 2>&1 | tail -3 | tee -a ../ci-log.txt
           cp build/app/outputs/flutter-apk/app-release.apk build/web/MiJDIMAX.apk
           cp build/app/outputs/flutter-apk/app-release.apk ../MiJDIMAX.apk
@@ -64,9 +66,9 @@ jobs:
       - name: Publicar APK en Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: prototipo-semana4
-          name: Prototipo navegable – Semana 4
-          body: APK de prueba de MiJDIMAX (Android). Usuario demo — contrato C-10001, código 123456.
+          tag_name: incremento-semana5
+          name: Primer incremento funcional – Semana 5
+          body: APK de MiJDIMAX con base de datos SQLite (CRUD de averías y pagos). Usuario demo — contrato C-10001, código 123456.
           files: MiJDIMAX.apk
           make_latest: true
 
