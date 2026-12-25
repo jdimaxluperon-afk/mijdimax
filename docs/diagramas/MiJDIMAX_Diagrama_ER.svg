@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1250" viewBox="0 0 1900 1250"><rect width="1900" height="1250" fill="#fff"/>
+<text x="950.0" y="48" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">MiJDIMAX – Diagrama Entidad-Relación (PostgreSQL · 3FN)</text>
+<text x="950.0" y="78" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">10 entidades · PK = clave primaria · FK = clave foránea · Cardinalidad: 1 (uno) — N (muchos)</text>
+<rect x="40" y="110" width="380" height="112" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M40,118 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="230.0" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">ROLES</text>
+<text x="52" y="167" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="88" y="167" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_rol</text>
+<text x="408" y="167" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="41" y="174" width="378" height="24" fill="#f1f5f9"/>
+<text x="52" y="191" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="191" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">nombre</text>
+<text x="408" y="191" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(30)</text>
+<text x="52" y="215" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="215" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">descripcion</text>
+<text x="408" y="215" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(150)</text>
+<rect x="520" y="110" width="380" height="208" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M520,118 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="710.0" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">USUARIOS</text>
+<text x="532" y="167" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="568" y="167" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_usuario</text>
+<text x="888" y="167" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="521" y="174" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="191" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="568" y="191" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_rol</text>
+<text x="888" y="191" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<text x="532" y="215" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="215" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">nombre</text>
+<text x="888" y="215" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(80)</text>
+<rect x="521" y="222" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="239" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="239" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">correo</text>
+<text x="888" y="239" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(120)</text>
+<text x="532" y="263" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="263" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">password_hash</text>
+<text x="888" y="263" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(255)</text>
+<rect x="521" y="270" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="287" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="287" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">activo</text>
+<text x="888" y="287" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">BOOLEAN</text>
+<text x="532" y="311" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="311" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">creado_en</text>
+<text x="888" y="311" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">TIMESTAMP</text>
+<rect x="1000" y="110" width="380" height="184" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M1000,118 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="1190.0" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">SEGUIMIENTOS_AVERIA</text>
+<text x="1012" y="167" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="1048" y="167" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_seguimiento</text>
+<text x="1368" y="167" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="1001" y="174" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="191" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="1048" y="191" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_averia</text>
+<text x="1368" y="191" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<text x="1012" y="215" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="1048" y="215" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_usuario</text>
+<text x="1368" y="215" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<rect x="1001" y="222" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="239" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="239" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">estado</text>
+<text x="1368" y="239" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(12)</text>
+<text x="1012" y="263" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="263" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">nota</text>
+<text x="1368" y="263" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(300)</text>
+<rect x="1001" y="270" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="287" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="287" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">registrado_en</text>
+<text x="1368" y="287" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">TIMESTAMP</text>
+<rect x="40" y="470" width="380" height="136" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M40,478 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="230.0" y="495" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">PLANES</text>
+<text x="52" y="527" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="88" y="527" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_plan</text>
+<text x="408" y="527" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="41" y="534" width="378" height="24" fill="#f1f5f9"/>
+<text x="52" y="551" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="551" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">nombre</text>
+<text x="408" y="551" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="52" y="575" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="575" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">velocidad_mbps</text>
+<text x="408" y="575" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<rect x="41" y="582" width="378" height="24" fill="#f1f5f9"/>
+<text x="52" y="599" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="599" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">precio_mensual</text>
+<text x="408" y="599" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">NUMERIC(10,2)</text>
+<rect x="520" y="470" width="380" height="184" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M520,478 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="710.0" y="495" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">CONTRATOS</text>
+<text x="532" y="527" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="568" y="527" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_contrato</text>
+<text x="888" y="527" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="521" y="534" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="551" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="551" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">numero</text>
+<text x="888" y="551" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(12)</text>
+<text x="532" y="575" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="568" y="575" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_cliente</text>
+<text x="888" y="575" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<rect x="521" y="582" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="599" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="568" y="599" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_plan</text>
+<text x="888" y="599" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<text x="532" y="623" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="623" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">fecha_inicio</text>
+<text x="888" y="623" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">DATE</text>
+<rect x="521" y="630" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="647" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="647" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">estado</text>
+<text x="888" y="647" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(12)</text>
+<rect x="1000" y="470" width="380" height="208" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M1000,478 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="1190.0" y="495" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">AVERIAS</text>
+<text x="1012" y="527" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="1048" y="527" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_averia</text>
+<text x="1368" y="527" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="1001" y="534" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="551" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="551" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">numero_caso</text>
+<text x="1368" y="551" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(12)</text>
+<text x="1012" y="575" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="1048" y="575" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_contrato</text>
+<text x="1368" y="575" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<rect x="1001" y="582" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="599" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="1048" y="599" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_tipo</text>
+<text x="1368" y="599" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<text x="1012" y="623" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="623" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">descripcion</text>
+<text x="1368" y="623" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(500)</text>
+<rect x="1001" y="630" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="647" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="647" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">estado</text>
+<text x="1368" y="647" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(12)</text>
+<text x="1012" y="671" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="671" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">reportada_en</text>
+<text x="1368" y="671" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">TIMESTAMP</text>
+<rect x="1480" y="470" width="380" height="88" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M1480,478 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="1670.0" y="495" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">TIPOS_AVERIA</text>
+<text x="1492" y="527" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="1528" y="527" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_tipo</text>
+<text x="1848" y="527" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="1481" y="534" width="378" height="24" fill="#f1f5f9"/>
+<text x="1492" y="551" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1528" y="551" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">nombre</text>
+<text x="1848" y="551" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(40)</text>
+<rect x="40" y="880" width="380" height="208" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M40,888 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="230.0" y="905" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">CLIENTES</text>
+<text x="52" y="937" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="88" y="937" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_cliente</text>
+<text x="408" y="937" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="41" y="944" width="378" height="24" fill="#f1f5f9"/>
+<text x="52" y="961" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="961" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">cedula</text>
+<text x="408" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(13)</text>
+<text x="52" y="985" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="985" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">nombre</text>
+<text x="408" y="985" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(80)</text>
+<rect x="41" y="992" width="378" height="24" fill="#f1f5f9"/>
+<text x="52" y="1009" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="1009" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">telefono</text>
+<text x="408" y="1009" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(15)</text>
+<text x="52" y="1033" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="1033" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">correo</text>
+<text x="408" y="1033" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(120)</text>
+<rect x="41" y="1040" width="378" height="24" fill="#f1f5f9"/>
+<text x="52" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="1057" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">direccion</text>
+<text x="408" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(200)</text>
+<text x="52" y="1081" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="88" y="1081" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">creado_en</text>
+<text x="408" y="1081" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">TIMESTAMP</text>
+<rect x="520" y="880" width="380" height="208" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M520,888 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="710.0" y="905" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">FACTURAS</text>
+<text x="532" y="937" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="568" y="937" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_factura</text>
+<text x="888" y="937" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="521" y="944" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="961" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="568" y="961" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_contrato</text>
+<text x="888" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<text x="532" y="985" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="985" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">periodo</text>
+<text x="888" y="985" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">CHAR(7)</text>
+<rect x="521" y="992" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="1009" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="1009" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">monto</text>
+<text x="888" y="1009" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">NUMERIC(10,2)</text>
+<text x="532" y="1033" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="1033" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">fecha_emision</text>
+<text x="888" y="1033" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">DATE</text>
+<rect x="521" y="1040" width="378" height="24" fill="#f1f5f9"/>
+<text x="532" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="1057" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">fecha_vencimiento</text>
+<text x="888" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">DATE</text>
+<text x="532" y="1081" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="568" y="1081" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">estado</text>
+<text x="888" y="1081" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<rect x="1000" y="880" width="380" height="304" rx="8" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M1000,888 a8,8 0 0 1 8,-8 h364 a8,8 0 0 1 8,8 v28 h-380 z" fill="#1e3a5f"/>
+<text x="1190.0" y="905" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">PAGOS</text>
+<text x="1012" y="937" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">PK</text>
+<text x="1048" y="937" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">id_pago</text>
+<text x="1368" y="937" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">SERIAL</text>
+<rect x="1001" y="944" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="961" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="1048" y="961" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_factura</text>
+<text x="1368" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<text x="1012" y="985" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">FK</text>
+<text x="1048" y="985" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#1d4ed8" text-anchor="start">id_usuario_valida</text>
+<text x="1368" y="985" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">INT</text>
+<rect x="1001" y="992" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="1009" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1009" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">monto</text>
+<text x="1368" y="1009" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">NUMERIC(10,2)</text>
+<text x="1012" y="1033" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1033" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">banco</text>
+<text x="1368" y="1033" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<rect x="1001" y="1040" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1057" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">referencia</text>
+<text x="1368" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(40)</text>
+<text x="1012" y="1081" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1081" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">ruta_comprobante</text>
+<text x="1368" y="1081" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(255)</text>
+<rect x="1001" y="1088" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="1105" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1105" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">estado</text>
+<text x="1368" y="1105" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="1012" y="1129" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1129" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">motivo_rechazo</text>
+<text x="1368" y="1129" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">VARCHAR(200)</text>
+<rect x="1001" y="1136" width="378" height="24" fill="#f1f5f9"/>
+<text x="1012" y="1153" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1153" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">reportado_en</text>
+<text x="1368" y="1153" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">TIMESTAMP</text>
+<text x="1012" y="1177" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#111" text-anchor="start"></text>
+<text x="1048" y="1177" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#111" text-anchor="start">validado_en</text>
+<text x="1368" y="1177" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="end">TIMESTAMP</text>
+<polyline points="420,170 520,170" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="425.0" y="175.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="436.0" y="190.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="493.0" y="175.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="504.0" y="190.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="445.0" y="136" width="50.0" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="470" y="150" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">tiene</text>
+<polyline points="900,200 1000,200" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="905.0" y="205.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="916.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="973.0" y="205.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="984.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="913.6" y="166" width="72.8" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="950" y="180" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">registra</text>
+<polyline points="1190,294 1190,470" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="1191.0" y="301.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="1202.0" y="316.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="1191.0" y="433.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="1202.0" y="448.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="1165.0" y="371" width="50.0" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1190" y="385" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">tiene</text>
+<polyline points="420,530 520,530" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="425.0" y="535.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="436.0" y="550.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="493.0" y="535.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="504.0" y="550.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="433.6" y="496" width="72.8" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="470" y="510" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">contrata</text>
+<polyline points="420,960 470,960 470,600 520,600" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="425.0" y="965.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="436.0" y="980.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="493.0" y="605.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="504.0" y="620.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="445.0" y="766" width="50.0" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="470" y="780" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">firma</text>
+<polyline points="710,654 710,880" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="711.0" y="661.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="722.0" y="676.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="711.0" y="843.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="722.0" y="858.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="681.2" y="756" width="57.599999999999994" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="710" y="770" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">genera</text>
+<polyline points="900,560 1000,560" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="905.0" y="565.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="916.0" y="580.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="973.0" y="565.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="984.0" y="580.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="917.4" y="526" width="65.19999999999999" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="950" y="540" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">reporta</text>
+<polyline points="1480,530 1380,530" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="1453.0" y="535.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="1464.0" y="550.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="1385.0" y="535.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="1396.0" y="550.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="1389.8" y="496" width="80.39999999999999" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1430" y="510" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">clasifica</text>
+<polyline points="900,940 1000,940" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="905.0" y="945.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="916.0" y="960.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="973.0" y="945.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="984.0" y="960.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="921.2" y="906" width="57.599999999999994" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="950" y="920" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">recibe</text>
+<polyline points="900,290 955,290 955,1080 1000,1080" fill="none" stroke="#334155" stroke-width="2.2"/>
+<rect x="905.0" y="295.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="916.0" y="310.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<rect x="973.0" y="1085.0" width="22" height="20" rx="4" fill="#fff"/>
+<text x="984.0" y="1100.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="899.6" y="836" width="110.8" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="955" y="850" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">valida (0..N)</text>
+</svg>
