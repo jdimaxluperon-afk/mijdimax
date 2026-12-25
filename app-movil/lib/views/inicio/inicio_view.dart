@@ -49,8 +49,10 @@ class InicioView extends StatelessWidget {
             Text(rd(vm.balance), style: const TextStyle(color: Colors.white,
                 fontSize: 32, fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
-            Text(prox == null ? 'Estás al día' :
-                'Vence el ${fecha(prox.vencimiento)}',
+            Text(prox == null ? 'Estás al día'
+                : prox.estado == EstadoFactura.vencida
+                    ? 'Venció el ${fecha(prox.vencimiento)} – paga para evitar la suspensión'
+                    : 'Vence el ${fecha(prox.vencimiento)}',
                 style: const TextStyle(color: Colors.white)),
           ]),
         ),
