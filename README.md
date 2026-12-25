@@ -52,6 +52,18 @@ mijdimax/
 |------------|-----|
 | José Alexander González Cruz (100061052) | Líder del proyecto, análisis, diseño UI/UX, desarrollo y calidad/documentación |
 
+## Primer incremento funcional (Semana 5)
+
+- La app guarda y consulta todo en una **base de datos SQLite** en el celular (mismo modelo de la Semana 4).
+- **CRUD de averías** de extremo a extremo (crear, ver, editar y eliminar) y **pagos** (crear, ver y cancelar).
+- Manejo de errores sin cierres: mensajes, botón «Reintentar» y estados vacíos.
+- 6 pruebas automáticas (repositorio CRUD contra SQLite real + navegación).
+- **APK:** [descargar MiJDIMAX.apk](https://github.com/jdimaxluperon-afk/mijdimax/releases/download/incremento-semana5/MiJDIMAX.apk)
+
+| Crear | Leer (tras recargar) | Editar | Eliminar |
+|---|---|---|---|
+| ![](docs/capturas/semana5/creada.png) | ![](docs/capturas/semana5/persistencia.png) | ![](docs/capturas/semana5/editada.png) | ![](docs/capturas/semana5/eliminada.png) |
+
 ## Prototipo navegable (Semana 4)
 
 - **APK para Android:** [descargar MiJDIMAX.apk](https://github.com/jdimaxluperon-afk/mijdimax/releases/download/prototipo-semana4/MiJDIMAX.apk) ([Release](https://github.com/jdimaxluperon-afk/mijdimax/releases/tag/prototipo-semana4))
@@ -71,4 +83,4 @@ mijdimax/
 
 ## Estado
 
-Semana 4: base de datos creada y prototipo navegable compilado (APK). Siguiente paso (Semana 5): conectar las pantallas con la base de datos a través de la API.
+Semana 5: primer incremento funcional con CRUD sobre SQLite. Pendiente: revisión por pares; conectar con la API REST y PostgreSQL.
