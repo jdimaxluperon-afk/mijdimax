@@ -52,6 +52,18 @@ mijdimax/
 |------------|-----|
 | José Alexander González Cruz (100061052) | Líder del proyecto, análisis, diseño UI/UX, desarrollo y calidad/documentación |
 
+## Versión beta 1.0.0 (Semana 6)
+
+- **APK beta:** [descargar MiJDIMAX.apk](https://github.com/jdimaxluperon-afk/mijdimax/releases/download/beta-semana6/MiJDIMAX.apk) · usuario de prueba: contrato `C-10001`, código `123456`.
+- **Todas las historias Must have de la app del cliente están completas (HU-01 a HU-07)**, incluida la foto real del comprobante (cámara o galería) guardada en la base de datos.
+- Facturas vencidas marcadas automáticamente; migración de la BD sin perder datos (v1 → v2).
+- 7 pruebas automáticas en cada compilación (GitHub Actions).
+- Pendiente (Should have): panel web del personal y API con PostgreSQL. Bugs conocidos e informe técnico en [`docs/semana6/`](docs/semana6/).
+
+| Reportar pago con foto | Pago guardado con su comprobante |
+|---|---|
+| ![](docs/capturas/semana6/pago_foto.png) | ![](docs/capturas/semana6/detalle_pago.png) |
+
 ## Primer incremento funcional (Semana 5)
 
 - La app guarda y consulta todo en una **base de datos SQLite** en el celular (mismo modelo de la Semana 4).
@@ -83,4 +95,4 @@ mijdimax/
 
 ## Estado
 
-Semana 5: primer incremento funcional con CRUD sobre SQLite. Pendiente: revisión por pares; conectar con la API REST y PostgreSQL.
+Semana 6: versión beta 1.0.0 con todas las historias Must have. Siguiente: pruebas del otro equipo (Semana 7); después, API REST + PostgreSQL y panel web.
