@@ -6,7 +6,7 @@ import 'db_factory.dart';
 /// Las tablas del personal (roles, usuarios) viven solo en el servidor/panel web.
 class AppDatabase {
   static const nombre = 'mijdimax.db';
-  static const version = 1;
+  static const version = 2; // v2: foto del comprobante guardada en la BD
   Database? _db;
 
   /// Permite inyectar otra ruta (por ejemplo, ":memory:" en las pruebas).
@@ -32,6 +32,12 @@ class AppDatabase {
               b.execute(s);
             }
             await b.commit(noResult: true);
+          },
+          // Quien ya tenía la v1 instalada conserva sus datos: solo se agrega la columna.
+          onUpgrade: (db, anterior, nueva) async {
+            if (anterior < 2) {
+              await db.execute('ALTER TABLE pagos ADD COLUMN comprobante BLOB');
+            }
           },
         ));
   }
@@ -80,6 +86,7 @@ class AppDatabase {
       banco TEXT NOT NULL,
       referencia TEXT NOT NULL CHECK (length(referencia) BETWEEN 4 AND 40),
       ruta_comprobante TEXT NOT NULL,
+      comprobante BLOB,
       estado TEXT NOT NULL DEFAULT 'PENDIENTE'
         CHECK (estado IN ('PENDIENTE','APROBADO','RECHAZADO')),
       motivo_rechazo TEXT,

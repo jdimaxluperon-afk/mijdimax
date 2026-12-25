@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 // Modelos que reflejan las tablas de la base de datos (ver data/db/app_database.dart).
 
 DateTime _f(Object? v) => DateTime.parse(v.toString().replaceFirst(' ', 'T'));
@@ -55,15 +57,17 @@ class Pago {
   final DateTime reportado;
   final EstadoPago estado;
   final String? motivoRechazo;
+  final Uint8List? comprobante; // foto guardada en la BD
   const Pago({required this.id, required this.idFactura, required this.monto,
       required this.banco, required this.referencia, required this.reportado,
-      this.estado = EstadoPago.pendiente, this.motivoRechazo});
+      this.estado = EstadoPago.pendiente, this.motivoRechazo, this.comprobante});
   factory Pago.fromMap(Map<String, Object?> m) => Pago(
       id: m['id_pago'] as int, idFactura: m['id_factura'] as int,
       monto: (m['monto'] as num).toDouble(), banco: m['banco'] as String,
       referencia: m['referencia'] as String, reportado: _f(m['reportado_en']),
       estado: EstadoPago.values.byName((m['estado'] as String).toLowerCase()),
-      motivoRechazo: m['motivo_rechazo'] as String?);
+      motivoRechazo: m['motivo_rechazo'] as String?,
+      comprobante: m['comprobante'] as Uint8List?);
 }
 
 enum EstadoAveria { abierta, enProceso, resuelta }

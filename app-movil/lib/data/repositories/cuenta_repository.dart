@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:sqflite/sqflite.dart';
 import '../db/app_database.dart';
 import '../models/modelos.dart';
@@ -73,7 +74,8 @@ class CuentaRepository {
 
   /// CREATE: registra un pago en estado PENDIENTE (HU-04).
   Future<Pago> crearPago({required int idFactura, required String banco,
-      required String referencia, required double monto}) async {
+      required String referencia, required double monto,
+      required Uint8List comprobante}) async {
     final db = await base.db;
     final ref = referencia.trim().toUpperCase();
     final dup = await db.query('pagos', where: 'referencia = ? AND estado <> ?',
@@ -81,7 +83,12 @@ class CuentaRepository {
     if (dup.isNotEmpty) {
       throw const RepoException('Ya existe un pago con esa referencia');
     }
+    if (comprobante.isEmpty) throw const RepoException('Adjunte la foto del comprobante');
+    if (comprobante.length > 5 * 1024 * 1024) {
+      throw const RepoException('La foto pesa más de 5 MB; tome otra con menos calidad');
+    }
     final id = await db.insert('pagos', {
+      'comprobante': comprobante,
       'id_factura': idFactura, 'monto': monto, 'banco': banco,
       'referencia': ref,
       'ruta_comprobante': 'comprobantes/${DateTime.now().millisecondsSinceEpoch}.jpg',
