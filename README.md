@@ -52,6 +52,23 @@ mijdimax/
 |------------|-----|
 | José Alexander González Cruz (100061052) | Líder del proyecto, análisis, diseño UI/UX, desarrollo y calidad/documentación |
 
+## Prototipo navegable (Semana 4)
+
+- **APK para Android:** [descargar MiJDIMAX.apk](https://github.com/jdimaxluperon-afk/mijdimax/releases/download/prototipo-semana4/MiJDIMAX.apk) ([Release](https://github.com/jdimaxluperon-afk/mijdimax/releases/tag/prototipo-semana4))
+- **Versión web (demo):** https://jdimaxluperon-afk.github.io/mijdimax/
+- **Usuario de prueba:** contrato `C-10001` · código `123456`
+- 8 pantallas con navegación real (Tabs + Stack): inicio de sesión, inicio, facturas, detalle de factura, reportar pago, averías, reportar avería y perfil. Formularios con validación: inicio de sesión, reportar pago y reportar avería.
+- El APK se compila automáticamente con GitHub Actions (`.github/workflows/build-app.yml`) en cada cambio de `app-movil/`.
+
+| Inicio de sesión | Inicio | Facturas | Reportar pago |
+|---|---|---|---|
+| ![](docs/capturas/login.png) | ![](docs/capturas/inicio.png) | ![](docs/capturas/facturas.png) | ![](docs/capturas/pago.png) |
+
+## Base de datos
+
+- Script: [`api/db/migrations/001_crear_bd_mijdimax.sql`](api/db/migrations/001_crear_bd_mijdimax.sql) (PostgreSQL 16, 10 tablas en 3FN, datos de prueba).
+- Diagrama ER: [`docs/diagramas/MiJDIMAX_Diagrama_ER.png`](docs/diagramas/MiJDIMAX_Diagrama_ER.png)
+
 ## Estado
 
-Semana 3: estructura del proyecto configurada tras la clínica técnica. Siguiente paso (Semana 4): diseño de la base de datos.
+Semana 4: base de datos creada y prototipo navegable compilado (APK). Siguiente paso (Semana 5): conectar las pantallas con la base de datos a través de la API.
